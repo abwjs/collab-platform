@@ -1,135 +1,189 @@
-# Turborepo starter
+# Collab Platform - 企业级协同文档平台
 
-This Turborepo starter is maintained by the Turborepo core team.
+一个基于现代技术栈构建的实时协同文档编辑平台，支持多人同时编辑、实时同步和丰富的文本编辑功能。
 
-## Using this example
+## 🚀 项目概述
 
-Run the following command:
+Collab Platform 是一个功能完备的协同文档编辑系统，提供以下核心特性：
 
-```sh
-npx create-turbo@latest
-```
+- ✅ 实时多人协同编辑
+- ✅ 丰富的文本格式化功能（字体、颜色、对齐方式等）
+- ✅ 支持图片、链接和列表等富文本元素
+- ✅ 实时用户光标显示和状态同步
+- ✅ 响应式设计，适配各种设备
+- ✅ 基于WebSocket的高效数据同步
 
-## What's inside?
+## 🛠️ 技术栈
 
-This Turborepo includes the following packages/apps:
+### 前端
+- **框架**: React 19
+- **构建工具**: Vite
+- **类型系统**: TypeScript
+- **编辑器**: Tiptap (基于ProseMirror)
+- **状态管理**: Zustand
+- **协同编辑**: Y.js + y-websocket
+- **UI组件**: Lucide React (图标)
 
-### Apps and Packages
+### 后端
+- **运行环境**: Node.js
+- **Web框架**: Express
+- **WebSocket**: y-websocket
+- **数据存储**: LevelDB
+- **认证**: JSON Web Token (JWT)
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### 开发工具
+- **Monorepo管理**: Turborepo
+- **代码质量**: ESLint + Prettier
+- **测试**: Testing Library
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## 📁 项目结构
 
 ```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+collab-platform/
+├── apps/
+│   ├── server/          # WebSocket服务器
+│   │   ├── src/
+│   │   │   └── index.ts # 服务器入口
+│   │   └── package.json
+│   └── web/             # 前端应用
+│       ├── src/
+│       │   ├── components/
+│       │   │   └── editor/   # 编辑器组件
+│       │   │       └── CollaborativeEditor.tsx
+│       │   ├── pages/
+│       │   ├── App.tsx
+│       │   └── main.tsx
+│       └── package.json
+├── packages/
+│   ├── shared/          # 共享代码
+│   ├── eslint-config/   # ESLint配置
+│   ├── typescript-config/ # TypeScript配置
+│   └── ui/              # 共享UI组件
+├── package.json         # 根项目配置
+└── turbo.json           # Turborepo配置
 ```
 
-### Develop
+## 📦 快速开始
 
-To develop all apps and packages, run the following command:
+### 前置条件
 
-```
-cd my-turborepo
+- Node.js >= 18.0.0
+- pnpm >= 9.0.0
 
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
+### 安装依赖
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+```bash
+# 安装所有依赖
+pnpm install
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+### 启动开发服务器
 
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
+```bash
+# 同时启动前端和后端
+pnpm dev
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
+# 或分别启动
+# 启动服务器
+pnpm --filter server dev
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+# 启动前端
+pnpm --filter web dev
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+### 访问应用
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+- 前端应用: http://localhost:5173
+- WebSocket服务器: ws://localhost:3003
 
+## 🔧 开发指南
+
+### 构建项目
+
+```bash
+# 构建所有应用和包
+pnpm build
+
+# 仅构建特定应用
+pnpm --filter server build
+pnpm --filter web build
 ```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+### 代码质量
+
+```bash
+# 检查代码格式
+pnpm format
+
+# 运行ESLint检查
+pnpm lint
+
+# 运行TypeScript类型检查
+pnpm check-types
 ```
 
-## Useful Links
+### 测试
 
-Learn more about the power of Turborepo:
+```bash
+# 运行所有测试
+pnpm test
+```
 
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+## 🚀 部署指南
+
+### 生产环境构建
+
+```bash
+pnpm build
+```
+
+### 启动生产服务器
+
+```bash
+# 启动服务器
+cd apps/server
+pnpm start
+
+# 启动前端（使用静态服务器）
+cd apps/web
+pnpm preview
+```
+
+### Docker部署
+
+服务器应用包含Docker配置文件，可以通过以下命令部署：
+
+```bash
+cd apps/server
+docker-compose up -d
+```
+
+## 📝 贡献指南
+
+1. Fork 本仓库
+2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 打开 Pull Request
+
+## 📄 许可证
+
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
+
+## 🤝 联系我们
+
+如有问题或建议，请通过以下方式联系我们：
+
+- 项目仓库: [GitHub Repository](https://github.com/yourusername/collab-platform)
+- 问题反馈: [GitHub Issues](https://github.com/yourusername/collab-platform/issues)
+
+## 📚 相关资源
+
+- [Tiptap Documentation](https://tiptap.dev/)
+- [Y.js Documentation](https://docs.yjs.dev/)
+- [Turborepo Documentation](https://turbo.build/repo/docs)
+- [Vite Documentation](https://vitejs.dev/guide/)
+
+---
+
+**Built with ❤️ using modern web technologies**
